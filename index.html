@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso al Curso</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #09090b;
+      --bg-gradient: radial-gradient(circle at top, #1f1f24 0%, #09090b 65%);
+      --card-bg: rgba(24, 24, 27, 0.92);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --badge-bg: rgba(255, 255, 255, 0.08);
+      --badge-text: #e4e4e7;
+      --input-bg: rgba(9, 9, 11, 0.7);
+      --input-border: rgba(255, 255, 255, 0.14);
+      --input-text: #ffffff;
+      --btn-bg: #ffffff;
+      --btn-text: #09090b;
+      --btn-hover: #e4e4e7;
+      --accent: #ffffff;
+      --font-heading: 'Inter', sans-serif;
+      --overlay: rgba(9, 9, 11, 0.75);
+    }
+
+    /* 1. DARK PRO (Barberías, oficios, tech, autos) */
+    [data-theme="dark-pro"] {
+      --bg-page: #09090b;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #27272a 0%, #09090b 65%);
+      --card-bg: rgba(24, 24, 27, 0.92);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --badge-bg: rgba(255, 255, 255, 0.08);
+      --badge-text: #e4e4e7;
+      --input-bg: rgba(9, 9, 11, 0.75);
+      --input-border: rgba(255, 255, 255, 0.15);
+      --input-text: #ffffff;
+      --btn-bg: #ffffff;
+      --btn-text: #09090b;
+      --btn-hover: #e4e4e7;
+      --accent: #ffffff;
+      --font-heading: 'Inter', sans-serif;
+      --overlay: rgba(9, 9, 11, 0.78);
+    }
+
+    /* 2. CLEAN LIGHT (Salud, estética, coaching, cursos profesionales) */
+    [data-theme="clean-light"] {
+      --bg-page: #f1f5f9;
+      --bg-gradient: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-border: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --badge-bg: #dbeafe;
+      --badge-text: #1d4ed8;
+      --input-bg: #f8fafc;
+      --input-border: #cbd5e1;
+      --input-text: #0f172a;
+      --btn-bg: #2563eb;
+      --btn-text: #ffffff;
+      --btn-hover: #1d4ed8;
+      --accent: #2563eb;
+      --font-heading: 'Inter', sans-serif;
+      --overlay: rgba(248, 250, 252, 0.84);
+    }
+
+    /* 3. LUXURY GOLD (Belleza, alta peluquería, maquillaje, moda) */
+    [data-theme="luxury-gold"] {
+      --bg-page: #0c0a09;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #292014 0%, #0c0a09 70%);
+      --card-bg: rgba(20, 17, 15, 0.94);
+      --card-border: rgba(212, 175, 55, 0.35);
+      --text-primary: #faf5e8;
+      --text-secondary: #c7b899;
+      --badge-bg: rgba(212, 175, 55, 0.14);
+      --badge-text: #e8c766;
+      --input-bg: rgba(12, 10, 9, 0.8);
+      --input-border: rgba(212, 175, 55, 0.28);
+      --input-text: #faf5e8;
+      --btn-bg: linear-gradient(135deg, #d4af37 0%, #f3d98b 50%, #b88d22 100%);
+      --btn-text: #141008;
+      --btn-hover: #e5c354;
+      --accent: #d4af37;
+      --font-heading: 'Playfair Display', serif;
+      --overlay: rgba(12, 10, 9, 0.8);
+    }
+
+    /* 4. WARM CRAFT (Pastelería, cocina, cerámica, arte, diseño) */
+    [data-theme="warm-craft"] {
+      --bg-page: #f5efe6;
+      --bg-gradient: linear-gradient(180deg, #f8f3ec 0%, #ede3d5 100%);
+      --card-bg: rgba(255, 253, 249, 0.96);
+      --card-border: #dfd1be;
+      --text-primary: #2c1e16;
+      --text-secondary: #6e5849;
+      --badge-bg: #efe3d4;
+      --badge-text: #8c4a2f;
+      --input-bg: #fbf8f3;
+      --input-border: #d8c6b0;
+      --input-text: #2c1e16;
+      --btn-bg: #8c4a2f;
+      --btn-text: #fffdf9;
+      --btn-hover: #703923;
+      --accent: #8c4a2f;
+      --font-heading: 'Playfair Display', serif;
+      --overlay: rgba(245, 239, 230, 0.86);
+    }
+
+    /* 5. VIBRANT POP (Fitness, marketing, redes, creadores) */
+    [data-theme="vibrant-pop"] {
+      --bg-page: #312e81;
+      --bg-gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 52%, #ec4899 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(255, 255, 255, 0.4);
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --badge-bg: #f3e8ff;
+      --badge-text: #7e22ce;
+      --input-bg: #f9fafb;
+      --input-border: #d1d5db;
+      --input-text: #111827;
+      --btn-bg: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      --btn-text: #ffffff;
+      --btn-hover: #4338ca;
+      --accent: #7e22ce;
+      --font-heading: 'Inter', sans-serif;
+      --overlay: rgba(49, 46, 129, 0.65);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      background-image: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .bg-custom-photo {
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .theme-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+    }
+
+    .theme-heading {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+    }
+
+    .theme-muted {
+      color: var(--text-secondary);
+    }
+
+    .theme-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .theme-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--input-text);
+    }
+
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .theme-btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .theme-btn:hover:not(:disabled) {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    .theme-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center px-4 py-8 transition-colors duration-300" data-theme="dark-pro">
+
+  <!-- Barra de vista previa de temas (solo visible en modo demo o ?demo=1) -->
+  <div id="demoBar" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 bg-black/85 text-white text-xs px-3 py-2 rounded-full shadow-xl border border-white/15 flex items-center gap-1.5 flex-wrap justify-center max-w-[95vw]">
+    <span class="font-semibold text-zinc-400 mr-1">Vista previa:</span>
+    <button type="button" data-pick-theme="dark-pro" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Dark Pro</button>
+    <button type="button" data-pick-theme="clean-light" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Clean Light</button>
+    <button type="button" data-pick-theme="luxury-gold" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Luxury Gold</button>
+    <button type="button" data-pick-theme="warm-craft" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Warm Craft</button>
+    <button type="button" data-pick-theme="vibrant-pop" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Vibrant Pop</button>
+  </div>
+
+  <!-- Overlay para cuando se usa foto de fondo -->
+  <div id="bgOverlay" class="hidden fixed inset-0 pointer-events-none z-0" style="background: var(--overlay);"></div>
+
+  <!-- Tarjeta principal -->
+  <main class="relative z-10 w-full max-w-md theme-card rounded-3xl p-6 sm:p-8 shadow-2xl">
+
+    <!-- Cabecera de Marca -->
+    <header class="flex flex-col items-center text-center mb-6">
+      <!-- Avatar -->
+      <div id="avatarWrap" class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 mb-5 shadow-2xl" style="border: 3px solid var(--accent);">
+        <img id="avatarImg" src="" alt="Foto de perfil" class="w-full h-full object-cover rounded-full hidden" />
+        <div id="avatarFallback" class="w-full h-full rounded-full flex items-center justify-center text-4xl font-bold theme-badge">
+          AC
+        </div>
+      </div>
+
+      <!-- Badge -->
+      <span id="brandBadge" class="theme-badge text-[11px] font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-2.5"></span>
+
+      <!-- Nombre -->
+      <h1 id="brandName" class="theme-heading text-2xl sm:text-3xl font-bold leading-tight"></h1>
+
+      <!-- Subtítulo -->
+      <p id="brandSubtitle" class="theme-muted text-sm font-medium mt-1"></p>
+
+      <!-- Slogan -->
+      <p id="brandSlogan" class="theme-muted text-sm mt-2.5 italic max-w-xs"></p>
+    </header>
+
+    <!-- Estado: Formulario de Canje -->
+    <section id="viewForm">
+      <form id="redeemForm" class="space-y-4">
+        <!-- Código QR -->
+        <div>
+          <label for="inputCode" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
+            Código de acceso
+          </label>
+          <div class="relative">
+            <input
+              id="inputCode"
+              type="text"
+              required
+              autocomplete="off"
+              placeholder="Ej: CURSO-8F3K2"
+              class="theme-input w-full rounded-xl px-4 py-3 text-sm font-mono uppercase tracking-wider"
+            />
+            <span id="qrLockedTag" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold px-2 py-0.5 rounded-md theme-badge">
+              QR OK
+            </span>
+          </div>
+        </div>
+
+        <!-- Nombre -->
+        <div>
+          <label for="inputName" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
+            Nombre y apellido
+          </label>
+          <input
+            id="inputName"
+            type="text"
+            required
+            autocomplete="name"
+            class="theme-input w-full rounded-xl px-4 py-3 text-sm"
+          />
+        </div>
+
+        <!-- Gmail -->
+        <div>
+          <label for="inputEmail" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
+            Tu cuenta de Gmail
+          </label>
+          <input
+            id="inputEmail"
+            type="email"
+            required
+            autocomplete="email"
+            class="theme-input w-full rounded-xl px-4 py-3 text-sm"
+          />
+          <p id="emailHelp" class="text-[11px] theme-muted mt-1.5 leading-relaxed"></p>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div id="errorBox" class="hidden rounded-xl bg-red-500/15 border border-red-500/35 text-red-400 text-xs px-4 py-3 leading-relaxed"></div>
+
+        <!-- Botón enviar -->
+        <button
+          id="submitBtn"
+          type="submit"
+          class="theme-btn w-full rounded-xl py-3.5 px-5 font-semibold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span id="submitText">Desbloquear acceso</span>
+          <svg id="submitSpinner" class="hidden animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Estado: Éxito -->
+    <section id="viewSuccess" class="hidden text-center py-4 space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div>
+        <h2 id="successTitle" class="theme-heading text-xl font-bold"></h2>
+        <p id="successCourse" class="text-xs font-semibold uppercase tracking-wider theme-muted mt-1"></p>
+        <p id="successDesc" class="theme-muted text-sm mt-2 leading-relaxed"></p>
+      </div>
+      <a
+        id="driveLinkBtn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="theme-btn inline-flex items-center justify-center gap-2 w-full rounded-xl py-3.5 px-5 font-semibold text-sm shadow-lg"
+      >
+        <span id="driveBtnText">Abrir carpeta del curso</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- Pie con redes y contacto -->
+    <footer class="mt-6 pt-5 border-t flex flex-col items-center gap-3 text-center" style="border-color: var(--card-border);">
+      <div id="socialLinks" class="flex items-center justify-center gap-3"></div>
+      <p id="footerText" class="text-[11px] theme-muted"></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.APP_CONFIG;
+      const params = new URLSearchParams(window.location.search);
+
+      // 1. Aplicar tema visual
+      function aplicarTema(tema) {
+        document.body.setAttribute("data-theme", tema);
+        document.querySelectorAll("[data-pick-theme]").forEach((btn) => {
+          const active = btn.getAttribute("data-pick-theme") === tema;
+          btn.style.background = active ? "#ffffff" : "transparent";
+          btn.style.color = active ? "#09090b" : "#ffffff";
+        });
+      }
+
+      const temaInicial = params.get("theme") || cfg.tema || "dark-pro";
+      aplicarTema(temaInicial);
+
+      // Barra de vista previa de temas
+      if (cfg.modoDemoTemas || params.get("demo") === "1") {
+        const demoBar = document.getElementById("demoBar");
+        demoBar.classList.remove("hidden");
+        document.body.classList.add("pt-16");
+        demoBar.querySelectorAll("[data-pick-theme]").forEach((btn) => {
+          btn.addEventListener("click", () => aplicarTema(btn.getAttribute("data-pick-theme")));
+        });
+      }
+
+      // 2. Fondo con foto opcional
+      if (cfg.marca.fondoImagenUrl) {
+        document.body.classList.add("bg-custom-photo");
+        document.body.style.backgroundImage = `url('${cfg.marca.fondoImagenUrl}')`;
+        document.getElementById("bgOverlay").classList.remove("hidden");
+      }
+
+      // 3. Cargar datos de marca
+      document.title = `${cfg.marca.nombre} — ${cfg.marca.subtitulo}`;
+      document.getElementById("brandName").textContent = cfg.marca.nombre;
+      document.getElementById("brandSubtitle").textContent = cfg.marca.subtitulo;
+
+      const badgeEl = document.getElementById("brandBadge");
+      if (cfg.marca.badge) {
+        badgeEl.textContent = cfg.marca.badge;
+      } else {
+        badgeEl.classList.add("hidden");
+      }
+
+      const sloganEl = document.getElementById("brandSlogan");
+      if (cfg.marca.slogan) {
+        sloganEl.textContent = cfg.marca.slogan;
+      } else {
+        sloganEl.classList.add("hidden");
+      }
+
+      // Avatar con fallback automático a iniciales
+      const initials = cfg.marca.nombre
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join("");
+      const avatarFallback = document.getElementById("avatarFallback");
+      const avatarImg = document.getElementById("avatarImg");
+      avatarFallback.textContent = initials || "OK";
+
+      if (cfg.marca.avatarUrl) {
+        avatarImg.src = cfg.marca.avatarUrl;
+        avatarImg.onload = () => {
+          avatarImg.classList.remove("hidden");
+          avatarFallback.classList.add("hidden");
+        };
+      }
+
+      // Textos del formulario
+      document.getElementById("inputName").placeholder = cfg.textos.placeholderNombre;
+      document.getElementById("inputEmail").placeholder = cfg.textos.placeholderEmail;
+      document.getElementById("emailHelp").textContent = cfg.textos.ayudaEmail;
+      document.getElementById("submitText").textContent = cfg.textos.botonCanjear;
+      document.getElementById("successTitle").textContent = cfg.textos.tituloExito;
+      document.getElementById("successDesc").textContent = cfg.textos.descripcionExito;
+      document.getElementById("driveBtnText").textContent = cfg.textos.botonDrive;
+      document.getElementById("footerText").textContent = cfg.marca.textoPie || "";
+
+      // Redes sociales opcionales
+      const socialLinks = document.getElementById("socialLinks");
+      if (cfg.marca.instagram) {
+        socialLinks.innerHTML += `
+          <a href="${cfg.marca.instagram}" target="_blank" rel="noopener noreferrer"
+             class="theme-badge text-xs font-medium px-3 py-1.5 rounded-full hover:opacity-80 transition">
+            Instagram
+          </a>`;
+      }
+      if (cfg.marca.whatsapp) {
+        socialLinks.innerHTML += `
+          <a href="${cfg.marca.whatsapp}" target="_blank" rel="noopener noreferrer"
+             class="theme-badge text-xs font-medium px-3 py-1.5 rounded-full hover:opacity-80 transition">
+            WhatsApp
+          </a>`;
+      }
+      if (!socialLinks.innerHTML.trim()) {
+        socialLinks.classList.add("hidden");
+      }
+
+      // 4. Autocompletar código si vino en el QR (?code=...)
+      const inputCode = document.getElementById("inputCode");
+      const qrCode = params.get("code") || params.get("codigo");
+      if (qrCode) {
+        inputCode.value = qrCode.trim().toUpperCase();
+        inputCode.readOnly = true;
+        inputCode.classList.add("opacity-85", "cursor-not-allowed");
+        document.getElementById("qrLockedTag").classList.remove("hidden");
+      }
+
+      // 5. Envío del formulario
+      const form = document.getElementById("redeemForm");
+      const errorBox = document.getElementById("errorBox");
+      const submitBtn = document.getElementById("submitBtn");
+      const submitSpinner = document.getElementById("submitSpinner");
+      const submitText = document.getElementById("submitText");
+
+      function mostrarError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.remove("hidden");
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorBox.classList.add("hidden");
+
+        const code = inputCode.value.trim().toUpperCase();
+        const name = document.getElementById("inputName").value.trim();
+        const email = document.getElementById("inputEmail").value.trim().toLowerCase();
+
+        if (!code || !name || !email) {
+          return mostrarError("Completá todos los campos para continuar.");
+        }
+
+        if (!cfg.apiUrl || cfg.apiUrl.includes("PEGA_AQUI")) {
+          return mostrarError("Falta configurar apiUrl en config.js.");
+        }
+
+        submitBtn.disabled = true;
+        submitSpinner.classList.remove("hidden");
+        submitText.textContent = "Validando acceso...";
+
+        try {
+          const res = await fetch(cfg.apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            redirect: "follow",
+            body: JSON.stringify({ code, name, email })
+          });
+
+          const data = await res.json();
+
+          if (!data.ok) {
+            mostrarError(data.message || "No se pudo validar el código.");
+            return;
+          }
+
+          // Éxito
+          document.getElementById("viewForm").classList.add("hidden");
+          document.getElementById("viewSuccess").classList.remove("hidden");
+          document.getElementById("driveLinkBtn").href = data.driveUrl;
+          if (data.cursoNombre) {
+            document.getElementById("successCourse").textContent = data.cursoNombre;
+          }
+        } catch (err) {
+          mostrarError("Error de conexión con el servidor. Intentá nuevamente en unos segundos.");
+        } finally {
+          submitBtn.disabled = false;
+          submitSpinner.classList.add("hidden");
+          submitText.textContent = cfg.textos.botonCanjear;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
