@@ -8,12 +8,19 @@ window.APP_CONFIG = {
   // Plan contratado: "base" | "celular" | "multicurso"
   plan: "base",
 
-  // Tema visual (elegí 1 de los 5 modelos):
-  // "dark-pro" | "clean-light" | "luxury-gold" | "warm-craft" | "vibrant-pop"
+  // Tema visual (elegí 1 de los 8 modelos):
+  // "dark-pro"     -> Barbería, oficios, autos, tech
+  // "clean-clinic" -> Salud, estética, nutrición, coaching (pantalla dividida)
+  // "luxury-gold"  -> Belleza alta gama, maquillaje, moda (art-déco)
+  // "warm-craft"   -> Pastelería, cocina, cerámica, arte (editorial/polaroid)
+  // "neo-pop"      -> Fitness, marketing, redes, creadores (neo-brutalismo)
+  // "glass-aurora" -> IA, programación, finanzas, cripto (glassmorphism)
+  // "zen-nature"   -> Yoga, bienestar, terapias, jardinería (portada orgánica)
+  // "vip-ticket"   -> Música, fotografía, eventos, workshops (entrada con talón)
   tema: "dark-pro",
 
-  // true = muestra una barra superior para probar los 5 temas en vivo con el cliente.
-  // false = modo producción (también podés activarlo temporalmente agregando ?demo=1 a la URL).
+  // true = muestra una barra superior para probar los 8 temas en vivo con el cliente.
+  // false = modo producción (también podés mostrarle todas juntas abriendo galeria.html o ?demo=1).
   modoDemoTemas: true,
 
   // URL de la Web App publicada en Google Apps Script (termina en /exec)

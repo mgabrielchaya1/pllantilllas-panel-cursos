@@ -7,377 +7,1101 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
+    /* =========================================================================
+       BASE COMPARTIDA
+       ========================================================================= */
     :root {
       --bg-page: #09090b;
-      --bg-gradient: radial-gradient(circle at top, #1f1f24 0%, #09090b 65%);
+      --bg-gradient: none;
       --card-bg: rgba(24, 24, 27, 0.92);
-      --card-border: rgba(255, 255, 255, 0.1);
+      --card-border: rgba(255, 255, 255, 0.12);
       --text-primary: #fafafa;
       --text-secondary: #a1a1aa;
       --badge-bg: rgba(255, 255, 255, 0.08);
       --badge-text: #e4e4e7;
-      --input-bg: rgba(9, 9, 11, 0.7);
-      --input-border: rgba(255, 255, 255, 0.14);
+      --input-bg: rgba(9, 9, 11, 0.72);
+      --input-border: rgba(255, 255, 255, 0.16);
       --input-text: #ffffff;
       --btn-bg: #ffffff;
       --btn-text: #09090b;
-      --btn-hover: #e4e4e7;
       --accent: #ffffff;
-      --font-heading: 'Inter', sans-serif;
-      --overlay: rgba(9, 9, 11, 0.75);
-    }
-
-    /* 1. DARK PRO (Barberías, oficios, tech, autos) */
-    [data-theme="dark-pro"] {
-      --bg-page: #09090b;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #27272a 0%, #09090b 65%);
-      --card-bg: rgba(24, 24, 27, 0.92);
-      --card-border: rgba(255, 255, 255, 0.1);
-      --text-primary: #fafafa;
-      --text-secondary: #a1a1aa;
-      --badge-bg: rgba(255, 255, 255, 0.08);
-      --badge-text: #e4e4e7;
-      --input-bg: rgba(9, 9, 11, 0.75);
-      --input-border: rgba(255, 255, 255, 0.15);
-      --input-text: #ffffff;
-      --btn-bg: #ffffff;
-      --btn-text: #09090b;
-      --btn-hover: #e4e4e7;
-      --accent: #ffffff;
+      --font-body: 'Inter', sans-serif;
       --font-heading: 'Inter', sans-serif;
       --overlay: rgba(9, 9, 11, 0.78);
+      --radius-shell: 1.5rem;
+      --radius-input: 0.75rem;
+      --shadow-shell: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
     }
 
-    /* 2. CLEAN LIGHT (Salud, estética, coaching, cursos profesionales) */
-    [data-theme="clean-light"] {
-      --bg-page: #f1f5f9;
-      --bg-gradient: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
-      --card-bg: rgba(255, 255, 255, 0.96);
-      --card-border: #e2e8f0;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --badge-bg: #dbeafe;
-      --badge-text: #1d4ed8;
-      --input-bg: #f8fafc;
-      --input-border: #cbd5e1;
-      --input-text: #0f172a;
-      --btn-bg: #2563eb;
-      --btn-text: #ffffff;
-      --btn-hover: #1d4ed8;
-      --accent: #2563eb;
-      --font-heading: 'Inter', sans-serif;
-      --overlay: rgba(248, 250, 252, 0.84);
-    }
-
-    /* 3. LUXURY GOLD (Belleza, alta peluquería, maquillaje, moda) */
-    [data-theme="luxury-gold"] {
-      --bg-page: #0c0a09;
-      --bg-gradient: radial-gradient(circle at 50% 0%, #292014 0%, #0c0a09 70%);
-      --card-bg: rgba(20, 17, 15, 0.94);
-      --card-border: rgba(212, 175, 55, 0.35);
-      --text-primary: #faf5e8;
-      --text-secondary: #c7b899;
-      --badge-bg: rgba(212, 175, 55, 0.14);
-      --badge-text: #e8c766;
-      --input-bg: rgba(12, 10, 9, 0.8);
-      --input-border: rgba(212, 175, 55, 0.28);
-      --input-text: #faf5e8;
-      --btn-bg: linear-gradient(135deg, #d4af37 0%, #f3d98b 50%, #b88d22 100%);
-      --btn-text: #141008;
-      --btn-hover: #e5c354;
-      --accent: #d4af37;
-      --font-heading: 'Playfair Display', serif;
-      --overlay: rgba(12, 10, 9, 0.8);
-    }
-
-    /* 4. WARM CRAFT (Pastelería, cocina, cerámica, arte, diseño) */
-    [data-theme="warm-craft"] {
-      --bg-page: #f5efe6;
-      --bg-gradient: linear-gradient(180deg, #f8f3ec 0%, #ede3d5 100%);
-      --card-bg: rgba(255, 253, 249, 0.96);
-      --card-border: #dfd1be;
-      --text-primary: #2c1e16;
-      --text-secondary: #6e5849;
-      --badge-bg: #efe3d4;
-      --badge-text: #8c4a2f;
-      --input-bg: #fbf8f3;
-      --input-border: #d8c6b0;
-      --input-text: #2c1e16;
-      --btn-bg: #8c4a2f;
-      --btn-text: #fffdf9;
-      --btn-hover: #703923;
-      --accent: #8c4a2f;
-      --font-heading: 'Playfair Display', serif;
-      --overlay: rgba(245, 239, 230, 0.86);
-    }
-
-    /* 5. VIBRANT POP (Fitness, marketing, redes, creadores) */
-    [data-theme="vibrant-pop"] {
-      --bg-page: #312e81;
-      --bg-gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 52%, #ec4899 100%);
-      --card-bg: rgba(255, 255, 255, 0.95);
-      --card-border: rgba(255, 255, 255, 0.4);
-      --text-primary: #111827;
-      --text-secondary: #4b5563;
-      --badge-bg: #f3e8ff;
-      --badge-text: #7e22ce;
-      --input-bg: #f9fafb;
-      --input-border: #d1d5db;
-      --input-text: #111827;
-      --btn-bg: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
-      --btn-text: #ffffff;
-      --btn-hover: #4338ca;
-      --accent: #7e22ce;
-      --font-heading: 'Inter', sans-serif;
-      --overlay: rgba(49, 46, 129, 0.65);
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-body);
       background-color: var(--bg-page);
       background-image: var(--bg-gradient);
       color: var(--text-primary);
       min-height: 100vh;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    .bg-custom-photo {
+    body.has-demo-bar {
+      padding-top: 4.75rem;
+    }
+
+    body.bg-custom-photo {
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
     }
 
-    .theme-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(14px);
+    /* Barra de vista previa */
+    #demoBar {
+      position: fixed;
+      top: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      max-width: min(96vw, 960px);
+      background: rgba(12, 12, 15, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+      padding: 0.375rem 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    #demoBar.hidden {
+      display: none;
+    }
+    #demoBar::-webkit-scrollbar {
+      display: none;
+    }
+    .demo-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #e4e4e7;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      line-height: 1.15;
+      text-align: left;
+    }
+    .demo-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .demo-chip.is-active {
+      background: #ffffff;
+      color: #09090b;
+    }
+    .demo-chip-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .demo-chip-rubro {
+      font-size: 9px;
+      opacity: 0.72;
+      white-space: nowrap;
     }
 
+    /* Capas decorativas */
+    .decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .decor-a, .decor-b, .decor-c {
+      position: absolute;
+      display: block;
+    }
+
+    #bgOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: var(--overlay);
+    }
+
+    /* Shell y estructura común */
+    .shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 28rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-shell);
+      box-shadow: var(--shadow-shell);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      padding: 2rem 1.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-media {
+      display: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .panel {
+      position: relative;
+      padding: 0 1.75rem 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 2.25rem 2rem 1.35rem;
+      }
+      .panel {
+        padding: 0 2rem 2rem;
+      }
+    }
+
+    /* Avatar */
+    #avatarWrap {
+      width: 7.5rem;
+      height: 7.5rem;
+      border-radius: 9999px;
+      padding: 0.35rem;
+      margin-bottom: 1.1rem;
+      border: 3px solid var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      background: var(--card-bg);
+      flex-shrink: 0;
+      position: relative;
+    }
+    #avatarImg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+    #avatarFallback {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    /* Tipografía y elementos de marca */
     .theme-heading {
       font-family: var(--font-heading);
       color: var(--text-primary);
     }
-
     .theme-muted {
       color: var(--text-secondary);
     }
-
     .theme-badge {
       background: var(--badge-bg);
       color: var(--badge-text);
     }
 
+    /* Inputs y botón */
     .theme-input {
       background: var(--input-bg);
       border: 1px solid var(--input-border);
       color: var(--input-text);
+      border-radius: var(--radius-input);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
-
+    .theme-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.65;
+    }
     .theme-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
     }
 
     .theme-btn {
       background: var(--btn-bg);
       color: var(--btn-text);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      border-radius: var(--radius-input);
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
     }
-
     .theme-btn:hover:not(:disabled) {
-      opacity: 0.93;
+      opacity: 0.94;
       transform: translateY(-1px);
     }
-
     .theme-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
     }
+
+    /* Talón VIP (oculto por defecto) */
+    .ticket-stub {
+      display: none;
+    }
+
+    /* Éxito y check animado */
+    .success-check-circle {
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      animation: checkStroke 0.55s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+    .success-check-mark {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: checkStroke 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.35s forwards;
+    }
+    @keyframes checkStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .confetti-burst {
+      display: none;
+      position: relative;
+      height: 0;
+      width: 100%;
+    }
+    .confetti-burst span {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      opacity: 0;
+      animation: confettiFly 0.9s ease-out forwards;
+    }
+    @keyframes confettiFly {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.7); }
+    }
+
+    /* =========================================================================
+       1. DARK PRO (Barbería, oficios, autos, tech)
+       ========================================================================= */
+    [data-theme="dark-pro"] {
+      --bg-page: #07080d;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #171a26 0%, #07080d 65%);
+      --card-bg: rgba(17, 19, 27, 0.9);
+      --card-border: rgba(56, 189, 248, 0.24);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --badge-bg: rgba(56, 189, 248, 0.14);
+      --badge-text: #7dd3fc;
+      --input-bg: rgba(7, 8, 13, 0.8);
+      --input-border: rgba(148, 163, 184, 0.22);
+      --input-text: #f8fafc;
+      --btn-bg: linear-gradient(135deg, #38bdf8 0%, #f8fafc 100%);
+      --btn-text: #07080d;
+      --accent: #38bdf8;
+      --font-heading: 'Inter', sans-serif;
+      --overlay: rgba(7, 8, 13, 0.8);
+    }
+    [data-theme="dark-pro"] .decor-a {
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 38px 38px;
+      transform: perspective(500px) rotateX(48deg) scale(1.4);
+      transform-origin: 50% 100%;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 72%);
+    }
+    [data-theme="dark-pro"] .decor-b {
+      width: 34rem;
+      height: 34rem;
+      left: 50%;
+      top: -12rem;
+      transform: translateX(-50%);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 65%);
+      animation: darkPulse 5s ease-in-out infinite;
+    }
+    @keyframes darkPulse {
+      0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(1); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    }
+    [data-theme="dark-pro"] #avatarWrap {
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 0 28px rgba(56, 189, 248, 0.35);
+    }
+
+    /* =========================================================================
+       2. CLEAN CLINIC (Salud, estética, nutrición, coaching) — SPLIT
+       ========================================================================= */
+    [data-theme="clean-clinic"] {
+      --bg-page: #eef6ff;
+      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 55%, #eff6ff 100%);
+      --card-bg: #ffffff;
+      --card-border: #dbeafe;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --badge-bg: rgba(255, 255, 255, 0.22);
+      --badge-text: #ffffff;
+      --input-bg: #f8fafc;
+      --input-border: #cbd5e1;
+      --input-text: #0f172a;
+      --btn-bg: #0284c7;
+      --btn-text: #ffffff;
+      --accent: #0284c7;
+      --font-heading: 'Inter', sans-serif;
+      --shadow-shell: 0 24px 60px rgba(2, 132, 199, 0.16);
+    }
+    [data-theme="clean-clinic"] .shell {
+      max-width: 54rem;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    [data-theme="clean-clinic"] .hero {
+      background: linear-gradient(155deg, #0369a1 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #ffffff;
+      padding: 2.25rem 1.75rem;
+      justify-content: center;
+    }
+    [data-theme="clean-clinic"] .hero-media {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    [data-theme="clean-clinic"] .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.22) 0, transparent 42%),
+        radial-gradient(circle at 85% 82%, rgba(255, 255, 255, 0.16) 0, transparent 38%);
+    }
+    [data-theme="clean-clinic"] .hero-media.has-photo::before {
+      background: linear-gradient(180deg, rgba(3, 105, 161, 0.62) 0%, rgba(15, 23, 42, 0.72) 100%);
+    }
+    [data-theme="clean-clinic"] .hero .theme-heading,
+    [data-theme="clean-clinic"] .hero .theme-muted {
+      color: #ffffff;
+    }
+    [data-theme="clean-clinic"] .hero .theme-muted {
+      opacity: 0.9;
+    }
+    [data-theme="clean-clinic"] #avatarWrap {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+    }
+    [data-theme="clean-clinic"] #avatarFallback {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+    [data-theme="clean-clinic"] .panel {
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    [data-theme="clean-clinic"] .panel .theme-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    @media (min-width: 768px) {
+      [data-theme="clean-clinic"] .shell {
+        grid-template-columns: 1.05fr 1fr;
+      }
+      [data-theme="clean-clinic"] .hero {
+        padding: 3rem 2.25rem;
+      }
+      [data-theme="clean-clinic"] .panel {
+        padding: 2.75rem 2.25rem;
+      }
+    }
+
+    /* =========================================================================
+       3. LUXURY GOLD (Belleza alta gama, maquillaje, moda) — ART DÉCO
+       ========================================================================= */
+    [data-theme="luxury-gold"] {
+      --bg-page: #0a0806;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #2b2112 0%, #0a0806 70%);
+      --card-bg: rgba(18, 14, 10, 0.95);
+      --card-border: rgba(212, 175, 55, 0.45);
+      --text-primary: #fbf4e4;
+      --text-secondary: #cbb994;
+      --badge-bg: rgba(212, 175, 55, 0.14);
+      --badge-text: #f3d98b;
+      --input-bg: rgba(10, 8, 6, 0.85);
+      --input-border: rgba(212, 175, 55, 0.35);
+      --input-text: #fbf4e4;
+      --btn-bg: linear-gradient(110deg, #b88d22 0%, #f5dc8f 45%, #d4af37 65%, #f5dc8f 85%, #b88d22 100%);
+      --btn-text: #140f07;
+      --accent: #d4af37;
+      --font-heading: 'Playfair Display', serif;
+      --radius-shell: 0.75rem;
+      --radius-input: 0.375rem;
+      --overlay: rgba(10, 8, 6, 0.82);
+    }
+    [data-theme="luxury-gold"] .shell {
+      outline: 1px solid rgba(212, 175, 55, 0.25);
+      outline-offset: -8px;
+      position: relative;
+    }
+    [data-theme="luxury-gold"] .shell::before,
+    [data-theme="luxury-gold"] .shell::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: #f3d98b;
+      border-style: solid;
+      pointer-events: none;
+      z-index: 5;
+    }
+    [data-theme="luxury-gold"] .shell::before {
+      top: 12px;
+      left: 12px;
+      border-width: 2px 0 0 2px;
+    }
+    [data-theme="luxury-gold"] .shell::after {
+      bottom: 12px;
+      right: 12px;
+      border-width: 0 2px 2px 0;
+    }
+    [data-theme="luxury-gold"] .theme-btn {
+      background-size: 220% 100%;
+      animation: goldShimmer 4.5s linear infinite;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    @keyframes goldShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+
+    /* =========================================================================
+       4. WARM CRAFT (Pastelería, cocina, cerámica, arte) — POLAROID EDITORIAL
+       ========================================================================= */
+    [data-theme="warm-craft"] {
+      --bg-page: #f3ebe0;
+      --bg-gradient: linear-gradient(180deg, #f8f2ea 0%, #eadfce 100%);
+      --card-bg: #fffdf9;
+      --card-border: #d9c7b2;
+      --text-primary: #2d1e15;
+      --text-secondary: #6d5546;
+      --badge-bg: #f1e3d3;
+      --badge-text: #934627;
+      --input-bg: #fbf7f1;
+      --input-border: #d7c3ac;
+      --input-text: #2d1e15;
+      --btn-bg: #934627;
+      --btn-text: #fffdf9;
+      --accent: #934627;
+      --font-heading: 'Fraunces', serif;
+      --radius-shell: 1rem;
+      --radius-input: 0.5rem;
+      --shadow-shell: 0 18px 40px rgba(69, 43, 25, 0.14);
+      --overlay: rgba(243, 235, 224, 0.88);
+    }
+    [data-theme="warm-craft"] .decor-a {
+      inset: 0;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+    }
+    [data-theme="warm-craft"] #avatarWrap {
+      border-radius: 0.35rem;
+      border: 1px solid #e4d7c6;
+      padding: 0.5rem 0.5rem 1.35rem;
+      background: #ffffff;
+      transform: rotate(-2.5deg);
+      box-shadow: 0 10px 24px rgba(45, 30, 21, 0.16);
+    }
+    [data-theme="warm-craft"] #avatarWrap::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 54px;
+      height: 18px;
+      background: rgba(214, 178, 128, 0.65);
+      border: 1px solid rgba(147, 70, 39, 0.15);
+    }
+    [data-theme="warm-craft"] #avatarImg,
+    [data-theme="warm-craft"] #avatarFallback {
+      border-radius: 0.15rem;
+    }
+
+    /* =========================================================================
+       5. NEO POP (Fitness, marketing, redes, creadores) — NEO-BRUTALISMO
+       ========================================================================= */
+    [data-theme="neo-pop"] {
+      --bg-page: #fde047;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #fef08a 0%, #facc15 60%, #fb923c 100%);
+      --card-bg: #ffffff;
+      --card-border: #09090b;
+      --text-primary: #09090b;
+      --text-secondary: #3f3f46;
+      --badge-bg: #a3e635;
+      --badge-text: #09090b;
+      --input-bg: #ffffff;
+      --input-border: #09090b;
+      --input-text: #09090b;
+      --btn-bg: #ec4899;
+      --btn-text: #ffffff;
+      --accent: #ec4899;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --radius-shell: 1rem;
+      --radius-input: 0.5rem;
+      --shadow-shell: 8px 8px 0 #09090b;
+      --overlay: rgba(250, 204, 21, 0.78);
+    }
+    [data-theme="neo-pop"] .shell {
+      border: 3px solid #09090b;
+      backdrop-filter: none;
+    }
+    [data-theme="neo-pop"] .decor-a {
+      top: 12%;
+      left: -10%;
+      width: 140%;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(9, 9, 11, 0.08);
+      white-space: nowrap;
+      transform: rotate(-6deg);
+      animation: neoMarquee 18s linear infinite;
+    }
+    [data-theme="neo-pop"] .decor-a::after {
+      content: "ACCESO VIP • CURSO ON-DEMAND • ACCESO VIP • CURSO ON-DEMAND • ";
+    }
+    @keyframes neoMarquee {
+      0% { transform: rotate(-6deg) translateX(0); }
+      100% { transform: rotate(-6deg) translateX(-25%); }
+    }
+    [data-theme="neo-pop"] #avatarWrap {
+      border: 3px solid #09090b;
+      box-shadow: 4px 4px 0 #09090b;
+      background: #38bdf8;
+    }
+    [data-theme="neo-pop"] #brandBadge {
+      border: 2px solid #09090b;
+      box-shadow: 3px 3px 0 #09090b;
+      transform: rotate(-2deg);
+    }
+    [data-theme="neo-pop"] .theme-input {
+      border-width: 2px;
+      box-shadow: 3px 3px 0 #09090b;
+    }
+    [data-theme="neo-pop"] .theme-btn {
+      border: 2.5px solid #09090b;
+      box-shadow: 4px 4px 0 #09090b;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    [data-theme="neo-pop"] .theme-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #09090b;
+    }
+
+    /* =========================================================================
+       6. GLASS AURORA (IA, programación, finanzas, cripto) — GLASSMORPHISM
+       ========================================================================= */
+    [data-theme="glass-aurora"] {
+      --bg-page: #050816;
+      --bg-gradient: radial-gradient(circle at 50% 10%, #111827 0%, #050816 75%);
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.22);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --badge-bg: rgba(167, 139, 250, 0.22);
+      --badge-text: #ddd6fe;
+      --input-bg: rgba(15, 23, 42, 0.45);
+      --input-border: rgba(255, 255, 255, 0.22);
+      --input-text: #ffffff;
+      --btn-bg: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      --btn-text: #ffffff;
+      --accent: #22d3ee;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --overlay: rgba(5, 8, 22, 0.72);
+    }
+    [data-theme="glass-aurora"] .shell {
+      backdrop-filter: blur(24px) saturate(140%);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    [data-theme="glass-aurora"] .decor-a,
+    [data-theme="glass-aurora"] .decor-b,
+    [data-theme="glass-aurora"] .decor-c {
+      border-radius: 9999px;
+      filter: blur(75px);
+      opacity: 0.6;
+    }
+    [data-theme="glass-aurora"] .decor-a {
+      width: 24rem;
+      height: 24rem;
+      background: #6366f1;
+      top: -6rem;
+      left: -4rem;
+      animation: auroraDrift 11s ease-in-out infinite alternate;
+    }
+    [data-theme="glass-aurora"] .decor-b {
+      width: 22rem;
+      height: 22rem;
+      background: #06b6d4;
+      bottom: -5rem;
+      right: -3rem;
+      animation: auroraDrift 13s ease-in-out infinite alternate-reverse;
+    }
+    [data-theme="glass-aurora"] .decor-c {
+      width: 16rem;
+      height: 16rem;
+      background: #ec4899;
+      top: 42%;
+      left: 58%;
+      animation: auroraDrift 9s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.14); }
+    }
+
+    /* =========================================================================
+       7. ZEN NATURE (Yoga, bienestar, terapias, jardinería) — PORTADA ORGÁNICA
+       ========================================================================= */
+    [data-theme="zen-nature"] {
+      --bg-page: #eef3ec;
+      --bg-gradient: linear-gradient(180deg, #f4f7f2 0%, #e1eadf 100%);
+      --card-bg: #fcfdfb;
+      --card-border: #cedbc9;
+      --text-primary: #1f3023;
+      --text-secondary: #536858;
+      --badge-bg: #e0ebdd;
+      --badge-text: #2f5d3a;
+      --input-bg: #f6f9f5;
+      --input-border: #c5d4c0;
+      --input-text: #1f3023;
+      --btn-bg: #3b6e4c;
+      --btn-text: #fcfdfb;
+      --accent: #3b6e4c;
+      --font-heading: 'Fraunces', serif;
+      --radius-shell: 1.75rem;
+      --radius-input: 0.9rem;
+      --shadow-shell: 0 22px 45px rgba(31, 48, 35, 0.12);
+    }
+    [data-theme="zen-nature"] .hero {
+      padding: 0 1.75rem 1.25rem;
+    }
+    [data-theme="zen-nature"] .hero-media {
+      display: block;
+      width: calc(100% + 3.5rem);
+      height: 8.5rem;
+      margin: 0 -1.75rem;
+      background: linear-gradient(135deg, #5d8c6a 0%, #94b49a 55%, #cad9c6 100%);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="zen-nature"] .hero-media::before,
+    [data-theme="zen-nature"] .hero-media::after {
+      content: "";
+      position: absolute;
+      border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+      background: rgba(255, 255, 255, 0.2);
+      animation: zenFloat 9s ease-in-out infinite alternate;
+    }
+    [data-theme="zen-nature"] .hero-media::before {
+      width: 11rem;
+      height: 11rem;
+      top: -4rem;
+      left: -2rem;
+    }
+    [data-theme="zen-nature"] .hero-media::after {
+      width: 9rem;
+      height: 9rem;
+      bottom: -3.5rem;
+      right: -1rem;
+      animation-delay: -4s;
+    }
+    [data-theme="zen-nature"] .hero-media.has-photo::before,
+    [data-theme="zen-nature"] .hero-media.has-photo::after {
+      display: none;
+    }
+    @keyframes zenFloat {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-8px) rotate(10deg); }
+    }
+    [data-theme="zen-nature"] #avatarWrap {
+      margin-top: -3.75rem;
+      border: 4px solid #fcfdfb;
+      box-shadow: 0 10px 24px rgba(31, 48, 35, 0.16);
+    }
+
+    /* =========================================================================
+       8. VIP TICKET (Música, fotografía, eventos, DJ, workshops) — ENTRADA
+       ========================================================================= */
+    [data-theme="vip-ticket"] {
+      --bg-page: #09090b;
+      --bg-gradient: radial-gradient(circle at 50% 0%, #3b0764 0%, #09090b 65%);
+      --card-bg: #141419;
+      --card-border: rgba(244, 114, 182, 0.35);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --badge-bg: rgba(244, 114, 182, 0.16);
+      --badge-text: #f9a8d4;
+      --input-bg: #09090b;
+      --input-border: rgba(255, 255, 255, 0.18);
+      --input-text: #ffffff;
+      --btn-bg: linear-gradient(135deg, #f43f5e 0%, #a855f7 100%);
+      --btn-text: #ffffff;
+      --accent: #f472b6;
+      --font-heading: 'Bebas Neue', sans-serif;
+      --radius-shell: 1.25rem;
+      --overlay: rgba(9, 9, 11, 0.8);
+    }
+    [data-theme="vip-ticket"] .shell {
+      overflow: visible;
+    }
+    [data-theme="vip-ticket"] .shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 46%, rgba(56, 189, 248, 0.1) 52%, transparent 66%);
+      background-size: 250% 100%;
+      pointer-events: none;
+      animation: ticketHolo 6s ease-in-out infinite;
+      z-index: 1;
+    }
+    @keyframes ticketHolo {
+      0%, 100% { background-position: 140% 0; }
+      50% { background-position: -40% 0; }
+    }
+    [data-theme="vip-ticket"] #brandName {
+      font-size: 2.25rem;
+      letter-spacing: 0.05em;
+    }
+    [data-theme="vip-ticket"] .ticket-stub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: relative;
+      margin: 0 0 1.25rem;
+      padding: 0.85rem 1rem;
+      border-top: 2px dashed rgba(255, 255, 255, 0.2);
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    [data-theme="vip-ticket"] .ticket-stub::before,
+    [data-theme="vip-ticket"] .ticket-stub::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--bg-page);
+      transform: translateY(-50%);
+      border: 1px solid var(--card-border);
+    }
+    [data-theme="vip-ticket"] .ticket-stub::before {
+      left: -2.45rem;
+    }
+    [data-theme="vip-ticket"] .ticket-stub::after {
+      right: -2.45rem;
+    }
+    @media (min-width: 640px) {
+      [data-theme="vip-ticket"] .ticket-stub::before { left: -2.7rem; }
+      [data-theme="vip-ticket"] .ticket-stub::after { right: -2.7rem; }
+    }
+    .ticket-stub-code {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.1em;
+      color: #f9a8d4;
+      line-height: 1;
+    }
+
+    /* Respetar preferencia de reducir movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center px-4 py-8 transition-colors duration-300" data-theme="dark-pro">
+<body data-theme="dark-pro">
 
   <!-- Barra de vista previa de temas (solo visible en modo demo o ?demo=1) -->
-  <div id="demoBar" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 bg-black/85 text-white text-xs px-3 py-2 rounded-full shadow-xl border border-white/15 flex items-center gap-1.5 flex-wrap justify-center max-w-[95vw]">
-    <span class="font-semibold text-zinc-400 mr-1">Vista previa:</span>
-    <button type="button" data-pick-theme="dark-pro" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Dark Pro</button>
-    <button type="button" data-pick-theme="clean-light" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Clean Light</button>
-    <button type="button" data-pick-theme="luxury-gold" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Luxury Gold</button>
-    <button type="button" data-pick-theme="warm-craft" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Warm Craft</button>
-    <button type="button" data-pick-theme="vibrant-pop" class="px-2.5 py-1 rounded-full hover:bg-white/15 transition">Vibrant Pop</button>
+  <div id="demoBar" class="hidden" role="toolbar" aria-label="Selector de plantillas"></div>
+
+  <!-- Capas decorativas de fondo por tema -->
+  <div class="decor" aria-hidden="true">
+    <span class="decor-a"></span>
+    <span class="decor-b"></span>
+    <span class="decor-c"></span>
   </div>
 
-  <!-- Overlay para cuando se usa foto de fondo -->
-  <div id="bgOverlay" class="hidden fixed inset-0 pointer-events-none z-0" style="background: var(--overlay);"></div>
+  <!-- Overlay para cuando se usa foto de fondo en página completa -->
+  <div id="bgOverlay" class="hidden"></div>
 
-  <!-- Tarjeta principal -->
-  <main class="relative z-10 w-full max-w-md theme-card rounded-3xl p-6 sm:p-8 shadow-2xl">
+  <!-- Contenedor principal -->
+  <div class="shell">
 
-    <!-- Cabecera de Marca -->
-    <header class="flex flex-col items-center text-center mb-6">
-      <!-- Avatar -->
-      <div id="avatarWrap" class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 mb-5 shadow-2xl" style="border: 3px solid var(--accent);">
-        <img id="avatarImg" src="" alt="Foto de perfil" class="w-full h-full object-cover rounded-full hidden" />
-        <div id="avatarFallback" class="w-full h-full rounded-full flex items-center justify-center text-4xl font-bold theme-badge">
-          AC
+    <!-- Cabecera / Panel de marca -->
+    <aside class="hero">
+      <div class="hero-media" id="heroMedia"></div>
+      <div class="hero-content">
+        <div id="avatarWrap">
+          <img id="avatarImg" src="" alt="Foto de perfil" class="hidden" />
+          <div id="avatarFallback">AC</div>
         </div>
+
+        <span id="brandBadge" class="theme-badge text-[11px] font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-2.5"></span>
+        <h1 id="brandName" class="theme-heading text-2xl sm:text-3xl font-bold leading-tight"></h1>
+        <p id="brandSubtitle" class="theme-muted text-sm font-medium mt-1"></p>
+        <p id="brandSlogan" class="theme-muted text-sm mt-2.5 italic max-w-xs"></p>
+      </div>
+    </aside>
+
+    <!-- Panel de acceso -->
+    <main class="panel">
+
+      <!-- Talón VIP (solo visible en tema vip-ticket) -->
+      <div class="ticket-stub" aria-hidden="true">
+        <div>
+          <span class="block text-[10px] uppercase tracking-widest theme-muted">Pase Oficial</span>
+          <span id="ticketStubCode" class="ticket-stub-code">----</span>
+        </div>
+        <span class="text-[11px] font-semibold uppercase tracking-widest theme-badge px-2.5 py-1 rounded-md">
+          Admit One
+        </span>
       </div>
 
-      <!-- Badge -->
-      <span id="brandBadge" class="theme-badge text-[11px] font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-2.5"></span>
+      <!-- Estado: Formulario de Canje -->
+      <section id="viewForm">
+        <form id="redeemForm" class="space-y-4">
+          <div>
+            <label for="inputCode" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
+              Código de acceso
+            </label>
+            <div class="relative">
+              <input
+                id="inputCode"
+                type="text"
+                required
+                autocomplete="off"
+                placeholder="Ej: CURSO-8F3K2"
+                class="theme-input w-full px-4 py-3 text-sm font-mono uppercase tracking-wider"
+              />
+              <span id="qrLockedTag" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold px-2 py-0.5 rounded-md theme-badge">
+                QR OK
+              </span>
+            </div>
+          </div>
 
-      <!-- Nombre -->
-      <h1 id="brandName" class="theme-heading text-2xl sm:text-3xl font-bold leading-tight"></h1>
-
-      <!-- Subtítulo -->
-      <p id="brandSubtitle" class="theme-muted text-sm font-medium mt-1"></p>
-
-      <!-- Slogan -->
-      <p id="brandSlogan" class="theme-muted text-sm mt-2.5 italic max-w-xs"></p>
-    </header>
-
-    <!-- Estado: Formulario de Canje -->
-    <section id="viewForm">
-      <form id="redeemForm" class="space-y-4">
-        <!-- Código QR -->
-        <div>
-          <label for="inputCode" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
-            Código de acceso
-          </label>
-          <div class="relative">
+          <div>
+            <label for="inputName" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
+              Nombre y apellido
+            </label>
             <input
-              id="inputCode"
+              id="inputName"
               type="text"
               required
-              autocomplete="off"
-              placeholder="Ej: CURSO-8F3K2"
-              class="theme-input w-full rounded-xl px-4 py-3 text-sm font-mono uppercase tracking-wider"
+              autocomplete="name"
+              class="theme-input w-full px-4 py-3 text-sm"
             />
-            <span id="qrLockedTag" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold px-2 py-0.5 rounded-md theme-badge">
-              QR OK
-            </span>
           </div>
-        </div>
 
-        <!-- Nombre -->
-        <div>
-          <label for="inputName" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
-            Nombre y apellido
-          </label>
-          <input
-            id="inputName"
-            type="text"
-            required
-            autocomplete="name"
-            class="theme-input w-full rounded-xl px-4 py-3 text-sm"
-          />
-        </div>
+          <div>
+            <label for="inputEmail" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
+              Tu cuenta de Gmail
+            </label>
+            <input
+              id="inputEmail"
+              type="email"
+              required
+              autocomplete="email"
+              class="theme-input w-full px-4 py-3 text-sm"
+            />
+            <p id="emailHelp" class="text-[11px] theme-muted mt-1.5 leading-relaxed"></p>
+          </div>
 
-        <!-- Gmail -->
-        <div>
-          <label for="inputEmail" class="block text-xs font-semibold uppercase tracking-wider theme-muted mb-1.5">
-            Tu cuenta de Gmail
-          </label>
-          <input
-            id="inputEmail"
-            type="email"
-            required
-            autocomplete="email"
-            class="theme-input w-full rounded-xl px-4 py-3 text-sm"
-          />
-          <p id="emailHelp" class="text-[11px] theme-muted mt-1.5 leading-relaxed"></p>
-        </div>
+          <div id="errorBox" class="hidden rounded-xl bg-red-500/15 border border-red-500/35 text-red-400 text-xs px-4 py-3 leading-relaxed"></div>
 
-        <!-- Mensaje de error -->
-        <div id="errorBox" class="hidden rounded-xl bg-red-500/15 border border-red-500/35 text-red-400 text-xs px-4 py-3 leading-relaxed"></div>
+          <button
+            id="submitBtn"
+            type="submit"
+            class="theme-btn w-full py-3.5 px-5 font-semibold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span id="submitText">Desbloquear acceso</span>
+            <svg id="submitSpinner" class="hidden animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </button>
+        </form>
+      </section>
 
-        <!-- Botón enviar -->
-        <button
-          id="submitBtn"
-          type="submit"
-          class="theme-btn w-full rounded-xl py-3.5 px-5 font-semibold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span id="submitText">Desbloquear acceso</span>
-          <svg id="submitSpinner" class="hidden animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      <!-- Estado: Éxito -->
+      <section id="viewSuccess" class="hidden text-center py-4 space-y-4">
+        <div id="confettiBurst" class="confetti-burst" aria-hidden="true"></div>
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+          <svg class="w-9 h-9" fill="none" viewBox="0 0 52 52">
+            <circle class="success-check-circle" cx="26" cy="26" r="24" stroke="currentColor" stroke-width="3" />
+            <path class="success-check-mark" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M14 27l8 8 16-16" />
           </svg>
-        </button>
-      </form>
-    </section>
+        </div>
+        <div>
+          <h2 id="successTitle" class="theme-heading text-xl font-bold"></h2>
+          <p id="successCourse" class="text-xs font-semibold uppercase tracking-wider theme-muted mt-1"></p>
+          <p id="successDesc" class="theme-muted text-sm mt-2 leading-relaxed"></p>
+        </div>
+        <a
+          id="driveLinkBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="theme-btn inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 font-semibold text-sm shadow-lg"
+        >
+          <span id="driveBtnText">Abrir carpeta del curso</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+      </section>
 
-    <!-- Estado: Éxito -->
-    <section id="viewSuccess" class="hidden text-center py-4 space-y-4">
-      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-      <div>
-        <h2 id="successTitle" class="theme-heading text-xl font-bold"></h2>
-        <p id="successCourse" class="text-xs font-semibold uppercase tracking-wider theme-muted mt-1"></p>
-        <p id="successDesc" class="theme-muted text-sm mt-2 leading-relaxed"></p>
-      </div>
-      <a
-        id="driveLinkBtn"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="theme-btn inline-flex items-center justify-center gap-2 w-full rounded-xl py-3.5 px-5 font-semibold text-sm shadow-lg"
-      >
-        <span id="driveBtnText">Abrir carpeta del curso</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-        </svg>
-      </a>
-    </section>
-
-    <!-- Pie con redes y contacto -->
-    <footer class="mt-6 pt-5 border-t flex flex-col items-center gap-3 text-center" style="border-color: var(--card-border);">
-      <div id="socialLinks" class="flex items-center justify-center gap-3"></div>
-      <p id="footerText" class="text-[11px] theme-muted"></p>
-    </footer>
-  </main>
+      <!-- Pie con redes y contacto -->
+      <footer class="mt-6 pt-5 border-t flex flex-col items-center gap-3 text-center" style="border-color: var(--card-border);">
+        <div id="socialLinks" class="flex items-center justify-center gap-3"></div>
+        <p id="footerText" class="text-[11px] theme-muted"></p>
+      </footer>
+    </main>
+  </div>
 
   <script src="config.js"></script>
   <script>
     (function () {
       const cfg = window.APP_CONFIG;
       const params = new URLSearchParams(window.location.search);
+      const isPreview = params.get("preview") === "1";
 
-      // 1. Aplicar tema visual
-      function aplicarTema(tema) {
+      const TEMAS = [
+        { id: "dark-pro", nombre: "Dark Pro", rubros: "Barbería · Oficios · Tech" },
+        { id: "clean-clinic", nombre: "Clean Clinic", rubros: "Salud · Estética · Coaching" },
+        { id: "luxury-gold", nombre: "Luxury Gold", rubros: "Belleza · Moda · Alta Gama" },
+        { id: "warm-craft", nombre: "Warm Craft", rubros: "Cocina · Cerámica · Arte" },
+        { id: "neo-pop", nombre: "Neo Pop", rubros: "Fitness · Marketing · Redes" },
+        { id: "glass-aurora", nombre: "Glass Aurora", rubros: "IA · Finanzas · Dev" },
+        { id: "zen-nature", nombre: "Zen Nature", rubros: "Yoga · Bienestar · Terapias" },
+        { id: "vip-ticket", nombre: "VIP Ticket", rubros: "Música · Eventos · Foto" }
+      ];
+
+      const VALID_THEMES = new Set(TEMAS.map((t) => t.id));
+      const HERO_MEDIA_THEMES = new Set(["clean-clinic", "zen-nature"]);
+
+      const heroMedia = document.getElementById("heroMedia");
+      const bgOverlay = document.getElementById("bgOverlay");
+
+      function aplicarFondoImagen(tema) {
+        const url = cfg.marca && cfg.marca.fondoImagenUrl;
+        document.body.classList.remove("bg-custom-photo");
+        document.body.style.backgroundImage = "";
+        bgOverlay.classList.add("hidden");
+        heroMedia.style.backgroundImage = "";
+        heroMedia.classList.remove("has-photo");
+
+        if (!url) return;
+
+        if (HERO_MEDIA_THEMES.has(tema)) {
+          heroMedia.style.backgroundImage = `url('${url}')`;
+          heroMedia.classList.add("has-photo");
+        } else {
+          document.body.classList.add("bg-custom-photo");
+          document.body.style.backgroundImage = `url('${url}')`;
+          bgOverlay.classList.remove("hidden");
+        }
+      }
+
+      function aplicarTema(temaSolicitado) {
+        const tema = VALID_THEMES.has(temaSolicitado) ? temaSolicitado : "dark-pro";
         document.body.setAttribute("data-theme", tema);
         document.querySelectorAll("[data-pick-theme]").forEach((btn) => {
-          const active = btn.getAttribute("data-pick-theme") === tema;
-          btn.style.background = active ? "#ffffff" : "transparent";
-          btn.style.color = active ? "#09090b" : "#ffffff";
+          btn.classList.toggle("is-active", btn.getAttribute("data-pick-theme") === tema);
         });
+        aplicarFondoImagen(tema);
+      }
+
+      // Barra de vista previa de temas (desactivada si ?preview=1)
+      const demoBar = document.getElementById("demoBar");
+      if (!isPreview && (cfg.modoDemoTemas || params.get("demo") === "1")) {
+        TEMAS.forEach((t) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "demo-chip";
+          btn.setAttribute("data-pick-theme", t.id);
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "demo-chip-name";
+          nameSpan.textContent = t.nombre;
+
+          const rubroSpan = document.createElement("span");
+          rubroSpan.className = "demo-chip-rubro";
+          rubroSpan.textContent = t.rubros;
+
+          btn.appendChild(nameSpan);
+          btn.appendChild(rubroSpan);
+          btn.addEventListener("click", () => aplicarTema(t.id));
+          demoBar.appendChild(btn);
+        });
+        demoBar.classList.remove("hidden");
+        document.body.classList.add("has-demo-bar");
       }
 
       const temaInicial = params.get("theme") || cfg.tema || "dark-pro";
       aplicarTema(temaInicial);
 
-      // Barra de vista previa de temas
-      if (cfg.modoDemoTemas || params.get("demo") === "1") {
-        const demoBar = document.getElementById("demoBar");
-        demoBar.classList.remove("hidden");
-        document.body.classList.add("pt-16");
-        demoBar.querySelectorAll("[data-pick-theme]").forEach((btn) => {
-          btn.addEventListener("click", () => aplicarTema(btn.getAttribute("data-pick-theme")));
-        });
-      }
-
-      // 2. Fondo con foto opcional
-      if (cfg.marca.fondoImagenUrl) {
-        document.body.classList.add("bg-custom-photo");
-        document.body.style.backgroundImage = `url('${cfg.marca.fondoImagenUrl}')`;
-        document.getElementById("bgOverlay").classList.remove("hidden");
-      }
-
-      // 3. Cargar datos de marca
+      // Datos de marca
       document.title = `${cfg.marca.nombre} — ${cfg.marca.subtitulo}`;
       document.getElementById("brandName").textContent = cfg.marca.nombre;
       document.getElementById("brandSubtitle").textContent = cfg.marca.subtitulo;
@@ -427,26 +1151,31 @@
 
       // Redes sociales opcionales
       const socialLinks = document.getElementById("socialLinks");
-      if (cfg.marca.instagram) {
-        socialLinks.innerHTML += `
-          <a href="${cfg.marca.instagram}" target="_blank" rel="noopener noreferrer"
-             class="theme-badge text-xs font-medium px-3 py-1.5 rounded-full hover:opacity-80 transition">
-            Instagram
-          </a>`;
+      function agregarRed(label, url) {
+        if (!url) return;
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "theme-badge text-xs font-medium px-3 py-1.5 rounded-full hover:opacity-80 transition";
+        a.textContent = label;
+        socialLinks.appendChild(a);
       }
-      if (cfg.marca.whatsapp) {
-        socialLinks.innerHTML += `
-          <a href="${cfg.marca.whatsapp}" target="_blank" rel="noopener noreferrer"
-             class="theme-badge text-xs font-medium px-3 py-1.5 rounded-full hover:opacity-80 transition">
-            WhatsApp
-          </a>`;
-      }
-      if (!socialLinks.innerHTML.trim()) {
+      agregarRed("Instagram", cfg.marca.instagram);
+      agregarRed("WhatsApp", cfg.marca.whatsapp);
+      if (!socialLinks.children.length) {
         socialLinks.classList.add("hidden");
       }
 
-      // 4. Autocompletar código si vino en el QR (?code=...)
+      // Autocompletar código si vino en el QR (?code=...) y sincronizar talón VIP
       const inputCode = document.getElementById("inputCode");
+      const ticketStubCode = document.getElementById("ticketStubCode");
+      function syncTicketStub() {
+        const val = inputCode.value.trim().toUpperCase();
+        ticketStubCode.textContent = val || "----";
+      }
+      inputCode.addEventListener("input", syncTicketStub);
+
       const qrCode = params.get("code") || params.get("codigo");
       if (qrCode) {
         inputCode.value = qrCode.trim().toUpperCase();
@@ -454,8 +1183,29 @@
         inputCode.classList.add("opacity-85", "cursor-not-allowed");
         document.getElementById("qrLockedTag").classList.remove("hidden");
       }
+      syncTicketStub();
 
-      // 5. Envío del formulario
+      // Confetti CSS para temas festivos al éxito
+      function lanzarConfetti() {
+        const temaActual = document.body.getAttribute("data-theme");
+        if (temaActual !== "neo-pop" && temaActual !== "vip-ticket") return;
+        const box = document.getElementById("confettiBurst");
+        const colores = ["#f43f5e", "#facc15", "#38bdf8", "#a855f7", "#34d399"];
+        box.innerHTML = "";
+        box.style.display = "block";
+        for (let i = 0; i < 16; i++) {
+          const dot = document.createElement("span");
+          const angle = (Math.PI * 2 * i) / 16;
+          const dist = 48 + (i % 3) * 26;
+          dot.style.background = colores[i % colores.length];
+          dot.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);
+          dot.style.setProperty("--ty", `${Math.round(Math.sin(angle) * dist - 16)}px`);
+          dot.style.setProperty("--rot", `${(i * 45) % 360}deg`);
+          box.appendChild(dot);
+        }
+      }
+
+      // Envío del formulario
       const form = document.getElementById("redeemForm");
       const errorBox = document.getElementById("errorBox");
       const submitBtn = document.getElementById("submitBtn");
@@ -470,6 +1220,10 @@
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         errorBox.classList.add("hidden");
+
+        if (isPreview) {
+          return mostrarError("Vista previa: el envío está deshabilitado.");
+        }
 
         const code = inputCode.value.trim().toUpperCase();
         const name = document.getElementById("inputName").value.trim();
@@ -502,13 +1256,13 @@
             return;
           }
 
-          // Éxito
           document.getElementById("viewForm").classList.add("hidden");
           document.getElementById("viewSuccess").classList.remove("hidden");
           document.getElementById("driveLinkBtn").href = data.driveUrl;
           if (data.cursoNombre) {
             document.getElementById("successCourse").textContent = data.cursoNombre;
           }
+          lanzarConfetti();
         } catch (err) {
           mostrarError("Error de conexión con el servidor. Intentá nuevamente en unos segundos.");
         } finally {

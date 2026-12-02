@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería de Plantillas — Portal de Acceso</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #09090b;
+      color: #fafafa;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 234px;
+      height: 506px;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      border: 4px solid #27272a;
+      background: #09090b;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .phone-frame iframe {
+      width: 390px;
+      height: 844px;
+      border: 0;
+      transform: scale(0.6);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="px-4 py-10 sm:px-8">
+
+  <header class="max-w-6xl mx-auto text-center mb-10">
+    <span class="inline-block text-[11px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-white/10 text-zinc-300 mb-3">
+      Catálogo de estilos
+    </span>
+    <h1 id="galleryTitle" class="text-2xl sm:text-4xl font-bold tracking-tight">
+      Elegí la plantilla para tu portal
+    </h1>
+    <p class="text-sm text-zinc-400 mt-2 max-w-xl mx-auto">
+      Vista previa en formato celular con tu marca aplicada. Tocá <strong class="text-zinc-200">Ver en grande</strong> en cualquiera para probarla en pantalla completa.
+    </p>
+  </header>
+
+  <main id="galleryGrid" class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.APP_CONFIG;
+      if (cfg && cfg.marca && cfg.marca.nombre) {
+        document.title = `Plantillas — ${cfg.marca.nombre}`;
+        document.getElementById("galleryTitle").textContent = `Plantillas para ${cfg.marca.nombre}`;
+      }
+
+      const TEMAS = [
+        { id: "dark-pro", nombre: "Dark Pro", rubros: "Barbería · Oficios · Autos · Tech" },
+        { id: "clean-clinic", nombre: "Clean Clinic", rubros: "Salud · Estética · Coaching" },
+        { id: "luxury-gold", nombre: "Luxury Gold", rubros: "Belleza alta gama · Moda" },
+        { id: "warm-craft", nombre: "Warm Craft", rubros: "Pastelería · Cocina · Cerámica" },
+        { id: "neo-pop", nombre: "Neo Pop", rubros: "Fitness · Marketing · Redes" },
+        { id: "glass-aurora", nombre: "Glass Aurora", rubros: "IA · Programación · Finanzas" },
+        { id: "zen-nature", nombre: "Zen Nature", rubros: "Yoga · Bienestar · Terapias" },
+        { id: "vip-ticket", nombre: "VIP Ticket", rubros: "Música · Eventos · Fotografía" }
+      ];
+
+      const grid = document.getElementById("galleryGrid");
+
+      TEMAS.forEach((t) => {
+        const card = document.createElement("article");
+        card.className = "bg-zinc-900/70 border border-zinc-800 rounded-2xl p-4 flex flex-col items-center gap-4 hover:border-zinc-700 transition";
+
+        const frame = document.createElement("div");
+        frame.className = "phone-frame";
+
+        const iframe = document.createElement("iframe");
+        iframe.src = `index.html?theme=${encodeURIComponent(t.id)}&preview=1&code=DEMO-2026`;
+        iframe.title = `Vista previa ${t.nombre}`;
+        iframe.loading = "lazy";
+        frame.setAttribute("tabindex", "-1");
+        frame.setAttribute("aria-hidden", "true");
+        frame.appendChild(document.createTextNode(""));
+
+        frame.appendChild(iframe);
+
+        const info = document.createElement("div");
+        info.className = "w-full text-center space-y-1";
+
+        const title = document.createElement("h2");
+        title.className = "text-base font-semibold text-white";
+        title.textContent = t.nombre;
+
+        const rubros = document.createElement("p");
+        rubros.className = "text-xs text-zinc-400";
+        rubros.textContent = t.rubros;
+
+        info.appendChild(title);
+        info.appendChild(rubros);
+
+        const btn = document.createElement("a");
+        btn.href = `index.html?theme=${encodeURIComponent(t.id)}&demo=1`;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+        btn.className = "w-full text-center text-xs font-semibold py-2.5 px-4 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 transition";
+        btn.textContent = "Ver en grande";
+
+        card.appendChild(frame);
+        card.appendChild(info);
+        card.appendChild(btn);
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>
