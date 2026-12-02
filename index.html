@@ -58,9 +58,13 @@
   <script>
     (function () {
       const cfg = window.APP_CONFIG;
-      if (cfg && cfg.marca && cfg.marca.nombre) {
-        document.title = `Plantillas — ${cfg.marca.nombre}`;
-        document.getElementById("galleryTitle").textContent = `Plantillas para ${cfg.marca.nombre}`;
+      const nombre = cfg && cfg.marca && cfg.marca.nombre ? cfg.marca.nombre.trim() : "";
+      if (nombre && nombre !== "Nombre del Profesional") {
+        document.title = `Plantillas — ${nombre}`;
+        document.getElementById("galleryTitle").textContent = `Plantillas para ${nombre}`;
+      } else {
+        document.title = "Plantillas para tu portal de cursos";
+        document.getElementById("galleryTitle").textContent = "Plantillas para tu portal de cursos";
       }
 
       const TEMAS = [
