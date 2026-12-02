@@ -5,7 +5,7 @@
  * ============================================================================
  */
 window.APP_CONFIG = {
-  // Plan contratado: "base" | "celular" | "multicurso"
+  // Plan contratado: "base" | "pro"
   plan: "base",
 
   // Tema visual (elegí 1 de los 8 modelos):
